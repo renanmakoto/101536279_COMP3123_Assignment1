@@ -2,7 +2,7 @@ const express = require('express')
 const bcrypt = require('bcryptjs')
 const jwt = require('jsonwebtoken')
 const user_model = require('../models/User')
-const validate_request = require('../middleware/errorHandler')
+const validate_request = require('../middleware/error_Handler.jsh')
 const { signup_rules, login_rules } = require('../middleware/validate')
 
 const router = express.Router()

@@ -1,6 +1,6 @@
 const express = require('express')
 const employee_model = require('../models/Employee')
-const validate_request = require('../middleware/errorHandler')
+const validate_request = require('../middleware/error_Handler.jsh')
 const {
   create_employee_rules,
   update_employee_rules,
