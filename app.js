@@ -26,7 +26,14 @@ app.use((req, res, next) => {
   next()
 })
 
-connect_db()
+app.use(async (req, res, next) => {
+  try {
+    await connect_db()
+    next()
+  } catch (e) {
+    res.status(500).json({ status: false, message: `DB connect failed` })
+  }
+})
 
 app.get('/', (req, res) => {
   res.json({ message: `COMP3123 Assignment 1 API running` })
