@@ -1,6 +1,6 @@
 const express = require('express')
 const employee_model = require('../models/Employee')
-const validate_request = require('../middleware/error_Handler.jsh')
+const validate_request = require('../middleware/error_handler.js')
 const {
   create_employee_rules,
   update_employee_rules,
@@ -10,7 +10,6 @@ const {
 
 const router = express.Router()
 
-// GET /api/v1/emp/employees -> 200
 router.get(`/employees`, async (req, res) => {
   try {
     const employee_list = await employee_model.find().lean()
@@ -30,7 +29,6 @@ router.get(`/employees`, async (req, res) => {
   }
 })
 
-// POST /api/v1/emp/employees -> 201
 router.post(`/employees`, create_employee_rules, validate_request, async (req, res) => {
   try {
     const created_employee = await employee_model.create(req.body)
@@ -46,7 +44,6 @@ router.post(`/employees`, create_employee_rules, validate_request, async (req, r
   }
 })
 
-// GET /api/v1/emp/employees/{eid} -> 200
 router.get(`/employees/:eid`, get_by_id_rules, validate_request, async (req, res) => {
   try {
     const employee_doc = await employee_model.findById(req.params.eid).lean()
@@ -66,7 +63,6 @@ router.get(`/employees/:eid`, get_by_id_rules, validate_request, async (req, res
   }
 })
 
-// PUT /api/v1/emp/employees/{eid} -> 200
 router.put(`/employees/:eid`, update_employee_rules, validate_request, async (req, res) => {
   try {
     const updated_employee = await employee_model.findByIdAndUpdate(
@@ -81,7 +77,6 @@ router.put(`/employees/:eid`, update_employee_rules, validate_request, async (re
   }
 })
 
-// DELETE /api/v1/emp/employees?eid=xxx -> 204
 router.delete(`/employees`, delete_rules, validate_request, async (req, res) => {
   try {
     const { eid } = req.query

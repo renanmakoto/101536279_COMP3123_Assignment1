@@ -2,12 +2,11 @@ const express = require('express')
 const bcrypt = require('bcryptjs')
 const jwt = require('jsonwebtoken')
 const user_model = require('../models/User')
-const validate_request = require('../middleware/error_Handler.jsh')
+const validate_request = require('../middleware/error_handler.js')
 const { signup_rules, login_rules } = require('../middleware/validate')
 
 const router = express.Router()
 
-// POST /api/v1/user/signup -> 201
 router.post(`/signup`, signup_rules, validate_request, async (req, res) => {
   try {
     const { username, email, password } = req.body
@@ -27,7 +26,6 @@ router.post(`/signup`, signup_rules, validate_request, async (req, res) => {
   }
 })
 
-// POST /api/v1/user/login -> 200
 router.post(`/login`, login_rules, validate_request, async (req, res) => {
   try {
     const { email, username, password } = req.body
