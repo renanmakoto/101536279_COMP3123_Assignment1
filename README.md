@@ -2,8 +2,6 @@
 
 Deployed API  
 `https://101536279-comp-3123-assignment1.vercel.app`
-<<<<<<< HEAD
-=======
 
 * **POST** — Create user signup
   [https://101536279-comp-3123-assignment1.vercel.app/api/v1/user/signup](https://101536279-comp-3123-assignment1.vercel.app/api/v1/user/signup)
@@ -25,4 +23,3 @@ Deployed API
 
 * **DELETE** — Delete employee by ID
   [https://101536279-comp-3123-assignment1.vercel.app/api/v1/emp/employees?eid={eid}](https://101536279-comp-3123-assignment1.vercel.app/api/v1/emp/employees?eid={eid})
->>>>>>> b115f6e (Update README)
